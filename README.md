@@ -1,14 +1,14 @@
 # Guaporé Vidros — site
 
 Recriação do layout de referência (Framer “Framework”) com a identidade da Guaporé Vidros:
-paleta `#ECFAFE · #00A6F6 · #065B74 · #021E27`, logo da marca e a foto da fachada
+paleta `#ECFAFE · #77DAF8 · #12BCF2 · #065B74 · #021E27`, logo da marca e a foto da fachada
 como fundo do site.
 
-O azul de destaque é o **azul institucional da logo**, extraído do próprio arquivo
-(`public/img/logo-dark.png`): **#00A6F6 · rgb(0, 166, 246)**. Ele vive em um token único,
-`--brand`, em `src/styles/base.css`; as variações (`--brand-hover`, `--brand-active`,
-`--brand-soft`, `--brand-glow`) são misturas desse mesmo tom com branco ou preto — nada de
-azul aproximado espalhado pelo CSS.
+O azul da interface é o token `--cyan: #12BCF2 · rgb(18, 188, 242)` em `src/styles/base.css`.
+**A logo acompanha essa cor**: o azul dos arquivos `public/img/logo-dark.png` e `logo-light.png`
+foi recolorido de `#00A6F6` para `#12BCF2`, alterando só o canal de cor dos pixels azuis —
+o alpha (antialiasing), o preto e o branco ficaram byte a byte iguais. Os arquivos originais
+estão preservados em `brand/original/`; para regerar, rode o recolor a partir deles.
 
 ## Stack
 

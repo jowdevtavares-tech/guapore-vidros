@@ -150,7 +150,7 @@ html[data-logo-flight='running'] .header__logo {
   gap: 10px;
   height: 48px;
   padding-inline: 20px;
-  background: var(--brand);
+  background: var(--cyan);
   color: var(--navy);
   font-size: 12px;
   font-weight: 600;
@@ -159,10 +159,7 @@ html[data-logo-flight='running'] .header__logo {
   transition: background 0.4s var(--ease);
 }
 .header__cta:hover {
-  background: var(--brand-hover);
-}
-.header__cta:active {
-  background: var(--brand-active);
+  background: var(--sky);
 }
 .header__cta svg {
   transition: transform 0.4s var(--ease);
@@ -289,18 +286,12 @@ html[data-logo-flight='running'] .header__logo {
   gap: 10px;
   height: 54px;
   padding-inline: 24px;
-  background: var(--brand);
+  background: var(--cyan);
   color: var(--navy);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-}
-.menu__cta:hover {
-  background: var(--brand-hover);
-}
-.menu__cta:active {
-  background: var(--brand-active);
 }
 
 /* ------------------------------ responsivo ------------------------------ */

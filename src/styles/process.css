@@ -66,8 +66,7 @@
 }
 
 .step__num {
-  /* texto sobre branco: o tom "active" do azul institucional fica em 3,4:1 */
-  color: var(--brand-active);
+  color: var(--sky);
   font-weight: 500;
 }
 
