@@ -1,0 +1,561 @@
+/* =========================================================================
+   Guaporé Vidros — tokens, reset, tipografia e componentes base
+   Paleta: ECFAFE · 77DAF8 · 12BCF2 · 065B74 · 021E27
+   ========================================================================= */
+
+:root {
+  /* paleta */
+  --ice: #ecfafe;
+  --white: #ffffff;
+  --sky: #77daf8;
+  --cyan: #12bcf2;
+  --teal: #065b74;
+  --navy: #021e27;
+  /* vermelho do selo Blindex — usado só no wordmark do rodapé, sob hover */
+  --blindex-red: #ee2e24;
+
+  /* superfícies e texto */
+  --bg: var(--ice);
+  --bg-alt: var(--white);
+  --ink: var(--navy);
+  --ink-soft: #123a48;
+  --ink-muted: #3a6371;
+  --ink-faint: #4e7583;
+  --on-dark: #ecfafe;
+  --on-dark-muted: rgba(236, 250, 254, 0.74);
+  --on-dark-faint: rgba(236, 250, 254, 0.58);
+
+  --line: rgba(2, 30, 39, 0.14);
+  --line-strong: rgba(2, 30, 39, 0.28);
+  --line-dark: rgba(236, 250, 254, 0.16);
+  --line-dark-strong: rgba(236, 250, 254, 0.34);
+
+  /* tipografia */
+  --font-display: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  /* grid */
+  --pad: clamp(20px, 3.33vw, 48px);
+  --maxw: 1760px;
+  --section-y: clamp(64px, 9.5vw, 150px);
+
+  /* movimento */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: thin;
+  /* rolagem animada ao clicar em links de seção */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Tipografia
+   ------------------------------------------------------------------------- */
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(46px, 11.4vw, 198px);
+  line-height: 0.98;
+  letter-spacing: -0.052em;
+  margin: 0;
+}
+
+.t-display-2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 6.1vw, 108px);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+  text-transform: uppercase;
+}
+
+.t-stat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 5.4vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.t-footer {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 12.4vw, 218px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+/* a marca acende no vermelho do selo Blindex com o ponteiro em cima e volta
+   ao branco quando ele sai */
+.word-blindex {
+  transition: color 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .word-blindex:hover {
+    color: var(--blindex-red);
+  }
+}
+
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(23px, 2.6vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+.t-h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(19px, 2.2vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.t-h5 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 1.6vw, 27px);
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+}
+
+.t-lead {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(15px, 1.15vw, 21px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.t-body {
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+}
+
+.t-small {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.t-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.t-mono-sm {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+.muted-dark {
+  color: var(--on-dark-muted);
+}
+.faint {
+  color: var(--ink-faint);
+}
+
+.underline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: gap 0.35s var(--ease), opacity 0.3s;
+}
+.underline-link:hover {
+  gap: 14px;
+}
+
+/* -------------------------------------------------------------------------
+   Layout
+   ------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.section--dark {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+
+.section--teal {
+  background: var(--teal);
+  color: var(--on-dark);
+}
+
+.section--white {
+  background: var(--bg-alt);
+}
+
+.section--ice {
+  background: var(--ice);
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+  border: 0;
+}
+.section--dark .rule,
+.section--teal .rule {
+  background: var(--line-dark);
+}
+
+/* -------------------------------------------------------------------------
+   Componentes
+   ------------------------------------------------------------------------- */
+
+/* pill de seção */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pill__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.section--dark .pill,
+.section--teal .pill {
+  background: rgba(236, 250, 254, 0.07);
+  border-color: var(--line-dark);
+  color: var(--on-dark);
+}
+
+/* botões */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: 58px;
+  border-radius: 0;
+  overflow: hidden;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+.btn__label {
+  display: grid;
+  align-items: center;
+  padding-inline: 22px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.btn__arrow {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  flex: none;
+  transition: transform 0.45s var(--ease), background 0.4s var(--ease);
+}
+.btn:hover .btn__arrow svg {
+  transform: translate(2px, -2px);
+}
+.btn__arrow svg {
+  transition: transform 0.45s var(--ease);
+}
+
+.btn--primary {
+  background: var(--cyan);
+  color: var(--navy);
+}
+.btn--primary .btn__arrow {
+  background: var(--navy);
+  color: var(--ice);
+}
+.btn--primary:hover {
+  background: var(--sky);
+}
+
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.btn--ghost .btn__arrow {
+  background: transparent;
+  color: var(--ink);
+  border-left: 1px solid var(--line-strong);
+}
+.btn--ghost:hover {
+  background: rgba(2, 30, 39, 0.05);
+  border-color: var(--ink);
+}
+
+.section--dark .btn--ghost,
+.section--teal .btn--ghost {
+  border-color: var(--line-dark-strong);
+  color: var(--on-dark);
+}
+.section--dark .btn--ghost .btn__arrow,
+.section--teal .btn--ghost .btn__arrow {
+  border-left-color: var(--line-dark-strong);
+  color: var(--on-dark);
+}
+.section--dark .btn--ghost:hover,
+.section--teal .btn--ghost:hover {
+  background: rgba(236, 250, 254, 0.08);
+  border-color: var(--on-dark);
+}
+
+/* link com sublinhado em caps */
+.caps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.3s, color 0.3s;
+}
+.caps-link:hover {
+  border-color: var(--ink);
+}
+.section--dark .caps-link,
+.section--teal .caps-link {
+  color: var(--on-dark);
+  border-bottom-color: var(--line-dark-strong);
+}
+.section--dark .caps-link:hover,
+.section--teal .caps-link:hover {
+  border-color: var(--on-dark);
+}
+
+/* dot */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  flex: none;
+}
+
+/* chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+/* tag técnica */
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* imagem com hover de zoom */
+.zoom-media {
+  overflow: hidden;
+  background: var(--sky);
+}
+.zoom-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.zoom-media:hover img {
+  transform: scale(1.04);
+}
+
+/* linhas mascaradas para reveal de título */
+.line-masks {
+  display: flex;
+  flex-direction: column;
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  /* acentos (Ê, Á) e cedilhas (Ç) passam da caixa da linha: sem respiro em cima
+     e embaixo o overflow:hidden corta o glifo. As margens negativas devolvem o
+     espaço ao layout, então o entrelinhas do título não muda. */
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* label vertical "scroll" */
+.scroll-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark-faint);
+}
+.scroll-label::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

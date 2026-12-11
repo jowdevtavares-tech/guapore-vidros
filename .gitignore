@@ -1,0 +1,13 @@
+node_modules
+dist
+.npm-cache
+*.lib
+*.local
+*.tsbuildinfo
+.DS_Store
+
+# artefatos locais
+.checkpoint
+Imagens
+0
+.npmrc

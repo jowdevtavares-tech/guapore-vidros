@@ -1,0 +1,277 @@
+/* ================================ FAQ ================================ */
+
+.faq {
+  padding-top: clamp(56px, 8vw, 130px);
+  padding-bottom: clamp(56px, 8vw, 130px);
+}
+
+.faq__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 120px);
+  align-items: start;
+}
+
+.faq__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-top: clamp(20px, 3vw, 40px);
+}
+
+.faq__list {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+  padding-block: clamp(16px, 2vw, 26px);
+}
+
+.faq-item__q {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 1.65vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+  transition: color 0.35s;
+}
+.faq-item[data-open='true'] .faq-item__q,
+.faq-item__head:hover .faq-item__q {
+  color: var(--ink);
+}
+
+.faq-item__toggle {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  flex: none;
+  display: grid;
+  place-items: center;
+  transition: background 0.35s var(--ease), border-color 0.35s, transform 0.4s var(--ease);
+}
+.faq-item[data-open='true'] .faq-item__toggle {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.faq-item__bar {
+  position: absolute;
+  width: 10px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.4s var(--ease), opacity 0.3s;
+}
+.faq-item__bar--v {
+  transform: rotate(90deg);
+}
+.faq-item[data-open='true'] .faq-item__bar--v {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.faq-item__panel {
+  overflow: hidden;
+}
+
+.faq-item__a {
+  padding-right: clamp(0px, 3vw, 60px);
+  padding-bottom: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 52em;
+}
+
+@media (max-width: 900px) {
+  .faq__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 5vw, 40px);
+  }
+}
+
+/* ================================ Rodapé ================================ */
+
+.footer {
+  background: var(--navy);
+  color: var(--on-dark);
+  padding-top: clamp(48px, 7vw, 100px);
+  overflow: hidden;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.footer__logo {
+  width: clamp(130px, 11vw, 166px);
+  height: auto;
+}
+
+.footer__desc {
+  margin-top: clamp(16px, 2vw, 26px);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.6;
+  color: var(--on-dark-muted);
+  max-width: 24em;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 22px;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  flex-wrap: wrap;
+}
+.footer__socials a {
+  font-size: 14px;
+  color: var(--on-dark);
+  transition: color 0.3s;
+}
+.footer__socials a:hover {
+  color: var(--cyan);
+}
+
+.footer__col {
+  scroll-margin-top: 96px;
+}
+
+.footer__col-title {
+  color: var(--on-dark-faint);
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+
+.footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer__col li {
+  font-size: clamp(14px, 1.05vw, 15px);
+  line-height: 1.5;
+  color: var(--on-dark-muted);
+}
+.footer__col a {
+  color: var(--on-dark-muted);
+  transition: color 0.3s;
+}
+.footer__col a:hover {
+  color: var(--on-dark);
+}
+
+.footer__contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan) !important;
+  margin-top: 4px;
+}
+
+.footer__pages {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 34px);
+  margin-top: clamp(36px, 5vw, 72px);
+  padding-block: clamp(14px, 1.8vw, 20px);
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  flex-wrap: wrap;
+}
+.footer__pages-label {
+  color: var(--on-dark-faint);
+}
+.footer__pages-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2vw, 28px);
+}
+.footer__pages-links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--on-dark-muted);
+  transition: color 0.3s;
+}
+.footer__pages-links a:hover {
+  color: var(--on-dark);
+}
+
+.footer__big {
+  margin-top: clamp(16px, 2.4vw, 34px);
+  overflow: hidden;
+  /* o wordmark mede a própria largura para caber na linha */
+  container-type: inline-size;
+}
+
+.footer__big .t-footer {
+  display: block;
+  font-size: clamp(52px, 15vw, 226px);
+  /* 6.4 é a largura de "EXIJA BLINDEX" em ems (+ folga de 2%): abaixo de ~600px
+     o padding fixo de 20px fazia o 15vw vazar e cortar a última letra */
+  font-size: min(226px, calc(100cqw / 6.4));
+  line-height: 1.04;
+  /* corta apenas o respiro abaixo da linha de base: -0.145em entrava nas letras */
+  margin-bottom: -0.11em;
+  color: var(--on-dark);
+  white-space: nowrap;
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(16px, 2vw, 24px) clamp(22px, 3vw, 36px);
+  border-top: 1px solid var(--line-dark);
+  margin-top: clamp(14px, 2vw, 24px);
+  font-size: 13px;
+  color: var(--on-dark-faint);
+  flex-wrap: wrap;
+}
+.footer__bottom-links {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+.footer__bottom-links a {
+  color: var(--on-dark-muted);
+  transition: color 0.3s;
+}
+.footer__bottom-links a:hover {
+  color: var(--on-dark);
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    row-gap: clamp(28px, 5vw, 44px);
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 540px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+  .footer__bottom {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+}
