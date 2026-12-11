@@ -11,3 +11,7 @@ dist
 Imagens
 0
 .npmrc
+
+# credenciais locais de deploy
+.deploy
+.vercel
