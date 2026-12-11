@@ -1,14 +1,23 @@
 /* =========================================================================
    Guaporé Vidros — tokens, reset, tipografia e componentes base
-   Paleta: ECFAFE · 77DAF8 · 12BCF2 · 065B74 · 021E27
+   Paleta: ECFAFE · 00A6F6 · 065B74 · 021E27
    ========================================================================= */
 
 :root {
+  /* azul institucional — extraído da logo oficial (public/img/logo-dark.png):
+     #00A6F6 · rgb(0, 166, 246), o tom de 9.354 pixels exatos do wordmark.
+     Toda variação abaixo é derivada dele (mistura com branco/preto). */
+  --brand: #00a6f6;
+  --brand-hover: #2eb6f8; /* +18% branco — hover de superfícies interativas */
+  --brand-active: #008dd1; /* −15% preto — active/pressed e texto sobre claro */
+  --brand-soft: #66cafa; /* +40% branco — tint de apoio e placeholders de foto */
+  --brand-glow: rgba(0, 166, 246, 0.28); /* halo de hover sobre fundo claro */
+
   /* paleta */
   --ice: #ecfafe;
   --white: #ffffff;
-  --sky: #77daf8;
-  --cyan: #12bcf2;
+  --sky: var(--brand-soft);
+  --cyan: var(--brand);
   --teal: #065b74;
   --navy: #021e27;
   /* vermelho do selo Blindex — usado só no wordmark do rodapé, sob hover */
@@ -130,7 +139,9 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  /* o tom "active" do azul institucional garante 3,4:1 sobre o gelo (#ECFAFE)
+     e 4,7:1 sobre o navy — o tom puro ficaria em 2,5:1 no fundo claro */
+  outline: 2px solid var(--brand-active);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -391,7 +402,7 @@ button {
 }
 
 .btn--primary {
-  background: var(--cyan);
+  background: var(--brand);
   color: var(--navy);
 }
 .btn--primary .btn__arrow {
@@ -399,7 +410,10 @@ button {
   color: var(--ice);
 }
 .btn--primary:hover {
-  background: var(--sky);
+  background: var(--brand-hover);
+}
+.btn--primary:active {
+  background: var(--brand-active);
 }
 
 .btn--ghost {

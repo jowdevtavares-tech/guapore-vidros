@@ -356,8 +356,8 @@
   transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s;
 }
 .hero__quick-options .chip:hover {
-  background: rgba(119, 218, 248, 0.28);
-  border-color: var(--sky);
+  background: var(--brand-glow);
+  border-color: var(--brand-soft);
   color: var(--ink);
 }
 .hero__quick-cta {
